@@ -1,7 +1,9 @@
 # Workshop Start Reference Guide
 
 This document captures the agreed plan for the **workshop** ecosystem so a new
-session can pick it up without re-deriving the architecture.
+session can pick it up without re-deriving the architecture. The owner's
+workflow, status definitions, tag management, and checklists are in
+[`LLAMAS.md`](LLAMAS.md).
 
 It was written while finishing the BridgeAble project. Move this file into the
 `workshop/` directory when setting up the separate workshop repo.
@@ -30,11 +32,13 @@ Inventory → Cookbook idea → Project → Lessons
 ```text
 workshop/
 ├── README.md
+├── AGENTS.md                   # assistant working rules
+├── LLAMAS.md                   # owner workflow and checklists
 ├── .gitignore                  # ignores laboratory/
 ├── cookbook/
 │   ├── README.md               # ideas by status
 │   └── ideas/
-│       └── <idea-slug>.md
+│       └── <idea_slug>.md
 ├── inventory/
 │   ├── README.md
 │   ├── boards.md
@@ -42,15 +46,18 @@ workshop/
 │   ├── power.md
 │   └── parts.md
 ├── laboratory/                 # gitignored; project repos live here
-│   └── arduinos/               # category folders (e.g. websites, raspberrypi)
-│       └── BridgeAble/
+│   ├── arduino/                # hardware category
+│   │   └── BridgeAble/
+│   └── coding/                 # software umbrella
+│       └── reaper/
+│           └── PaceMaker/
 ├── library/
 │   ├── README.md               # index of categories and notes
 │   ├── electronics/
 │   │   ├── protocols/          # i2s.md, spi.md, i2c.md, uart.md
-│   │   ├── components/         # sgtl5000.md, ili9341.md, rotary-encoder.md
-│   │   └── power/              # common-ground.md, decoupling.md, regulators.md
-│   ├── audio/                  # gain-smoothing.md, octave-divider.md, etc.
+│   │   ├── components/         # sgtl5000.md, ili9341.md, rotary_encoder.md
+│   │   └── power/              # common_ground.md, decoupling.md, regulators.md
+│   ├── audio/                  # gain_smoothing.md, octave_divider.md, etc.
 │   └── software/               # interrupts.md, debouncing.md, lvgl.md, etc.
 └── templates/
     ├── LESSON_PLAN_TEMPLATE.md
@@ -65,7 +72,8 @@ The workshop starts as its own git repository. `laboratory/` is listed in
 
 1. **Workshop links to laboratory, never the reverse.**
    - Workshop library/cookbook notes may link to project lessons under
-     `laboratory/<category>/<Project>/lessons/...`.
+     `laboratory/<category path>/<Project>/lessons/...`. Categories may be
+     nested, for example `laboratory/coding/reaper/PaceMaker`.
    - Project repos and project lessons must not link out to `workshop/`. They
      stay self-contained so cloning or moving a project never breaks its links.
 2. **Use local relative paths.**
@@ -74,16 +82,29 @@ The workshop starts as its own git repository. `laboratory/` is listed in
      is cloned elsewhere, clone project repos into `laboratory/` and the local
      links resolve again.
 3. **Project lesson frontmatter uses plain topic labels, not links.**
-   - Example: `topics: [i2s, audio-graph, gain-smoothing]`
+   - Example: `topics: [i2s, audio_graph, gain_smoothing]`
    - These are searchable names; they do not create dependencies on the
      workshop directory.
+
+## Naming conventions
+
+- Use lowercase `snake_case` (`word_word`) for file and directory names.
+- Never use spaces in file or directory names.
+- Do not use hyphens as word separators; use `_` instead (not kebab-case).
+- Hyphens are allowed only when grammatically part of a compound term (for
+  example `octave-down`) or required by a tool/vendor identifier (part numbers,
+  tool extensions such as `.eez-project`). Never use them as generic separators.
+- Established uppercase names (`README.md`, `*_TEMPLATE.md`) follow the same
+  underscore rule.
+- Frontmatter slug-like fields (`topics`, `related`, `library`, `parts`) use
+  `snake_case`.
 
 Example link from `workshop/library/electronics/protocols/i2s.md` to BridgeAble:
 
 ```markdown
 ## Used in
 
-- [BridgeAble 04 — Audio Path and Codec](../../../laboratory/arduinos/BridgeAble/lessons/04-audio-path-and-codec.md)
+- [BridgeAble 04 — Audio Path and Codec](../../../laboratory/arduino/BridgeAble/lessons/04_audio_path_and_codec.md)
 ```
 
 ## Frontmatter convention
@@ -99,14 +120,14 @@ searching, indexing, and future scripts.
 project: bridgeable
 lesson: 04
 title: Audio Path and Codec
-topics: [i2s, audio-graph, gain-smoothing, sgtl5000]
+topics: [i2s, audio_graph, gain_smoothing, sgtl5000]
 status: unread
 updated: 2026-12-29
 ---
 ```
 
 - `status`: `unread`, `read`, or `verified` (owner actually read/checked it).
-- `topics`: kebab-case plain labels; not links.
+- `topics`: snake_case plain labels; not links.
 
 ### Library concept note
 
@@ -115,14 +136,21 @@ updated: 2026-12-29
 title: I2S (Inter-IC Sound)
 area: electronics/protocols
 status: sourced
-related: [sgtl5000, audio-graph]
+related: [sgtl5000, audio_graph]
 sources: [NXP I2S spec, SGTL5000 datasheet]
 ---
 ```
 
 - `status`: `draft`, `sourced`, or `verified`.
 - `area` mirrors the folder path for easy indexing.
-- `related` lists other concept slugs.
+- `related` lists other concept slugs (snake_case).
+- `sources` lists **external references only** — datasheets, specs, standards,
+  official docs, books, articles. Never list project lessons, project docs,
+  firmware, or `laboratory/` paths; project usage belongs in `Used in`.
+- Source minimums: `draft` sources optional; `sourced` requires at least 2
+  independent external sources including at least 1 primary source; `verified`
+  means the owner checked the note (3+ independent sources recommended for
+  complex notes). No vague "general practice" filler or duplicate citations.
 
 ### Cookbook idea
 
@@ -131,8 +159,8 @@ sources: [NXP I2S spec, SGTL5000 datasheet]
 title: Portable Spectrum Visualizer
 status: seed
 created: 2026-12-29
-parts: [raspberry-pi, display]
-library: [spi, power-rails]
+parts: [raspberry_pi, display]
+library: [spi, power_rails]
 project:
 ---
 ```
@@ -177,9 +205,11 @@ sources: []
 ```
 
 - Write thorough explanations once per concept, not once per project.
-- Link to project lessons where the concept was actually used.
+- Link to project lessons where the concept was actually used (`Used in`).
 - Avoid burying project-specific quirks here; put those in the project lesson
   and reference it.
+- Keep `sources` external-only; owner tag/source checklists live in
+  [`LLAMAS.md`](LLAMAS.md).
 
 ### Cookbook ideas (`cookbook/ideas/`)
 
@@ -200,7 +230,7 @@ Seed categories for the existing parts; split further only when needed.
 1. **Add parts** to `inventory/` categories as they are acquired.
 2. **Capture ideas** in `cookbook/ideas/` using the idea template.
 3. **Pick an idea** and create its project repo under
-   `laboratory/<category>/<Project>/`.
+   `laboratory/<category path>/<Project>/`.
 4. **During the build**, keep the project's own docs current (README, docs,
    lessons notes as needed).
 5. **Start/update library notes** for concepts used in the project. Seed with
@@ -215,14 +245,14 @@ Initial library concepts worth creating from the BridgeAble work:
 - `electronics/protocols/i2s.md`
 - `electronics/protocols/spi.md`
 - `electronics/protocols/i2c.md`
-- `electronics/power/common-ground.md`
+- `electronics/power/common_ground.md`
 - `electronics/components/sgtl5000.md`
-- `audio/gain-smoothing.md`
-- `audio/octave-divider.md`
+- `audio/gain_smoothing.md`
+- `audio/octave_divider.md`
 
 BridgeAble's eight lessons already have frontmatter with `topics` labels. The
 workshop library notes can link back to the relevant BridgeAble lessons under
-`laboratory/arduinos/BridgeAble/lessons/`.
+`laboratory/arduino/BridgeAble/lessons/`.
 
 ## Immediate next steps for the workshop repo
 
@@ -243,6 +273,9 @@ workshop library notes can link back to the relevant BridgeAble lessons under
 - Ecosystem root is named **workshop**.
 - Workshop is its own git repo.
 - Project repos live under `workshop/laboratory/` and are gitignored there.
+- Laboratory categories may be nested by domain and tool, e.g.
+  `laboratory/arduino/BridgeAble` and `laboratory/coding/reaper/PaceMaker`.
+  Always link using the actual path from `library/`.
 - Links are one-way: workshop → laboratory. Project repos do not link back.
 - Links use local relative paths; GitHub cross-repo links need not work.
 - Keep project directory name `lessons/`; refer to the documents as project
@@ -251,3 +284,7 @@ workshop library notes can link back to the relevant BridgeAble lessons under
   automation/index generation can be added later if it becomes useful.
 - Frontmatter on lessons/concepts/ideas is lightweight metadata; project lesson
   `topics` are plain labels, not links.
+- File and directory names use lowercase `snake_case` with no spaces; hyphens
+  are reserved for grammatically correct compounds or tool/vendor identifiers.
+- Library `sources` are external references only; project references live in
+  `Used in`. Owner checklists and source status rules live in `LLAMAS.md`.

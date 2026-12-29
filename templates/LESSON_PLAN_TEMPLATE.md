@@ -5,13 +5,16 @@ notes. The goal is to explain the project clearly without walking through every
 line of code: focus on the big picture, the hardware choices, the signal flow,
 and the practical lessons learned.
 
+Owner workflow, statuses, tag management, and checklists: see
+[`LLAMAS.md`](../LLAMAS.md).
+
 Each project gets its own `lessons/` directory in the project root:
 
 ```text
 lessons/
   README.md              # course overview, lesson order, progress checklist
-  01-topic.md
-  02-topic.md
+  01_topic.md
+  02_topic.md
   ...
 ```
 
@@ -28,10 +31,10 @@ searching, progress tracking, and future indexes.
 
 ```yaml
 ---
-project: project-name
+project: project_name
 lesson: 01
 title: Lesson Title
-topics: [topic-one, topic-two]
+topics: [topic_one, topic_two]
 status: unread
 updated: YYYY-MM-DD
 ---
@@ -40,7 +43,7 @@ updated: YYYY-MM-DD
 - `project` — lowercase project identifier.
 - `lesson` — two-digit lesson number matching the filename.
 - `title` — human-readable lesson title.
-- `topics` — kebab-case plain topic labels. These are names, not links; do not
+- `topics` — snake_case plain topic labels. These are names, not links; do not
   make project lessons depend on a workshop/library directory.
 - `status` — `unread`, `read`, or `verified`.
 - `updated` — date of the last meaningful revision.
@@ -53,7 +56,9 @@ updated: YYYY-MM-DD
    - Suggested reading order
    - Checklist of lessons
    - Note that lessons are updated if the project changes
-3. Create one Markdown file per lesson, numbered in reading order.
+3. Create one Markdown file per lesson, numbered in reading order, named
+   `NN_snake_case_topic.md` (lowercase `snake_case`, underscores between words,
+   never spaces or hyphen separators).
 4. Link to existing docs/source files instead of duplicating large reference
    tables.
 5. Ask the project owner which topics to emphasize before writing.
@@ -62,10 +67,10 @@ updated: YYYY-MM-DD
 
 ```markdown
 ---
-project: project-name
+project: project_name
 lesson: NN
 title: Lesson Title
-topics: [topic-one, topic-two]
+topics: [topic_one, topic_two]
 status: unread
 updated: YYYY-MM-DD
 ---
@@ -119,6 +124,8 @@ One small observation, test, or experiment if it helps reinforce the lesson.
   truth instead.
 - Keep project lessons self-contained: link to files within the project, not
   out to a separate workshop/library directory.
-- Add frontmatter to every lesson; keep `topics` as plain kebab-case labels
+- Add frontmatter to every lesson; keep `topics` as plain snake_case labels
   rather than links.
+- Name lesson files `NN_snake_case_topic.md`: lowercase words separated by `_`,
+  no spaces, no hyphen separators.
 - Mention safety/power limits explicitly where hardware is involved.

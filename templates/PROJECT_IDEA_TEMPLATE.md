@@ -1,7 +1,11 @@
 # Project Idea Template
 
 Use this template for a cookbook idea: one file per idea at
-`cookbook/ideas/<slug>.md`.
+`cookbook/ideas/<idea_slug>.md` using lowercase `snake_case` for the filename
+(no spaces; underscores, not hyphen separators).
+
+Owner workflow, statuses, tag management, and checklists: see
+[`LLAMAS.md`](../LLAMAS.md).
 
 ## Frontmatter
 
@@ -19,8 +23,8 @@ project:
 - `title` — human-readable project name.
 - `status` — `seed`, `cooking`, `active`, `paused`, or `done`.
 - `created` — date the idea was captured.
-- `parts` — inventory item slugs needed for the project.
-- `library` — library concept slugs to learn or use.
+- `parts` — snake_case inventory item slugs needed for the project.
+- `library` — snake_case library concept slugs to learn or use.
 - `project` — path under `laboratory/` once the idea becomes a project.
 
 ## Idea template

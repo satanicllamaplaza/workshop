@@ -1,7 +1,8 @@
 # Inventory
 
 Parts on hand, stored as simple tables — one file per category. Split
-categories further only when needed.
+categories further only when needed. Owner workflow and checklists:
+[`LLAMAS.md`](../LLAMAS.md).
 
 | Category | File |
 | --- | --- |
