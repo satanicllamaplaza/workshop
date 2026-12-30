@@ -15,7 +15,7 @@ categories further only when needed. Owner workflow and checklists:
 
 | Column | Meaning |
 | --- | --- |
-| `item` | Part name or identifier |
+| `item` | snake_case item slug; put vendor name, SKU, and PID in `notes` |
 | `qty` | Quantity on hand |
 | `status` | e.g. available, in use, reserved, broken |
 | `location` | Where the part is stored |
