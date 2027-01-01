@@ -2,7 +2,7 @@
 title: Transactional Edits and Undo Rollback
 area: software/engineering
 status: sourced
-related: [state_invalidation, testing_destructive_operations, error_handling]
+related: [state_invalidation, testing_destructive_operations, error_handling, undo_redo_snapshots]
 sources: ["Martin Kleppmann, Designing Data-Intensive Applications", "Martin Fowler, Patterns of Enterprise Application Architecture — Unit of Work", "REAPER ReaScript documentation (Undo blocks)"]
 ---
 
@@ -110,6 +110,8 @@ Common failure signatures:
   verifying success, undo, and rollback behavior.
 - [Error Handling with pcall](../lua/error_handling.md) — Lua mechanism for
   catching errors around an edit block.
+- [Undo/Redo with Snapshots](undo_redo_snapshots.md) — another way to organize
+  history and coalesce multi-step edits.
 
 ## Sources
 

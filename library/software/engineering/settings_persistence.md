@@ -2,7 +2,7 @@
 title: Settings Persistence and Validation
 area: software/engineering
 status: sourced
-related: [command_bridge, transactional_edits]
+related: [command_bridge, transactional_edits, config_file_formats]
 sources: ["The Twelve-Factor App — III. Config", "REAPER ReaScript documentation", "Microsoft Learn — Options pattern in .NET"]
 ---
 
@@ -97,6 +97,8 @@ Common failure signatures:
   where transient keys should be separate from persistent settings.
 - [Transactional Edits and Undo Rollback](transactional_edits.md) — user actions
   that combine state change and persistence should stay consistent.
+- [Human-Readable Config and Recipe Formats](config_file_formats.md) — versioned
+  text formats and all-or-nothing validation for user-editable files.
 
 ## Sources
 

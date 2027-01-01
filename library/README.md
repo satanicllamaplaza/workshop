@@ -58,6 +58,19 @@ source; `verified` means the owner checked the note. See
 - [Boundary Refinement](audio/boundary_refinement.md) — searching near a nominal
   boundary for a quieter cut point.
 
+## Imaging
+
+- [Non-Destructive Editing](imaging/non_destructive_editing.md) — immutable
+  source, derived renders, ordered operations, and metadata snapshots.
+- [Color Spaces and LUTs in Image Processing](imaging/color_spaces.md) — RGB vs
+  BGR, HSV, luminance blends, gamma, and lookup tables.
+- [Image Formats and Compression](imaging/image_formats.md) — lossless vs lossy
+  formats, quality settings, alpha, and format tradeoffs.
+- [Image Geometry and Affine Transforms](imaging/image_geometry.md) — crop,
+  rotation, flips, straightening, interpolation, and normalized coordinates.
+- [Convolution, Blur, and Sharpening](imaging/convolution_and_blur.md) — kernels,
+  Gaussian/box/motion blur, border modes, and unsharp masking.
+
 ## Software
 
 ### Embedded and UI
@@ -91,6 +104,42 @@ source; `verified` means the owner checked the note. See
   acquire/use/release discipline on success and failure paths.
 - [Testing Destructive Operations](software/engineering/testing_destructive_operations.md) —
   copies, invariants, undo/rollback, and edge-case checklists.
+- [Undo/Redo with Snapshots](software/engineering/undo_redo_snapshots.md) —
+  snapshot history, redo invalidation, adjust coalescing, and transform sessions.
+- [Human-Readable Config and Recipe Formats](software/engineering/config_file_formats.md) —
+  version headers, all-or-nothing parsing, validation, and round-tripping.
+
+### Build Systems
+
+- [The Build Process (Compile, Link, and Package)](software/build_systems/build_process.md) —
+  source-to-artifact pipeline, build configurations, linking, and packaging.
+- [CMake](software/build_systems/cmake.md) — build-system generator: targets,
+  dependencies, configure/build/install, and CPack.
+- [PlatformIO](software/build_systems/platformio.md) — embedded project
+  configuration, toolchains, pinned libraries, and build/upload/monitor flow.
+
+### Version Control
+
+- [Git](software/version_control/git.md) — commits, branches, remotes, tags,
+  and ignore rules.
+- [GitHub Actions](software/version_control/github_actions.md) — event-triggered
+  workflows, runners, matrices, artifacts, and permissions.
+- [GitHub Releases](software/version_control/github_releases.md) — release
+  tags, notes, downloadable assets, checksums, and publication flow.
+
+### C++
+
+- [std::variant and Sum Types in C++](software/cpp/std_variant.md) — type-safe
+  unions, visitation, `if constexpr` dispatch, and metadata helpers.
+- [Value Semantics, Copies, and Moves in C++](software/cpp/value_semantics.md) —
+  independent value snapshots, copy vs move, and moved-from pitfalls.
+
+### Terminal
+
+- [ncurses (Terminal UI Library)](software/terminal/ncurses.md) — windows,
+  coordinate layout, color pairs, modal input, and resize handling.
+- [Kitty Graphics Protocol](software/terminal/kitty_graphics_protocol.md) —
+  escape-sequence image transport, chunking, placement, and cursor safety.
 
 ### Lua
 

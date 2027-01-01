@@ -2,7 +2,7 @@
 title: Immediate-Mode GUI
 area: software/engineering
 status: sourced
-related: [lvgl, eez_studio, gfx_ui]
+related: [lvgl, eez_studio, gfx_ui, ncurses]
 sources: ["Casey Muratori, Immediate-Mode Graphical User Interfaces (2005)", "Dear ImGui documentation (ocornut/imgui)", "LVGL 8.4 documentation"]
 ---
 
@@ -124,6 +124,8 @@ Common failure signatures:
   UI code, another contrast in UI architecture.
 - [REAPER gfx UI](../reaper/gfx_ui.md) — host-specific immediate-mode API and
   loop used by PaceMaker.
+- [ncurses](../terminal/ncurses.md) — terminal UI library that manages windows,
+  color pairs, and screen state rather than a pixel/widget framework.
 
 ## Sources
 
