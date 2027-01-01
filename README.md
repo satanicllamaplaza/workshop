@@ -30,7 +30,9 @@ Project lessons live inside each project at
 ## Linking rules
 
 1. **One-way links:** workshop links to laboratory, never the reverse. Project
-   repos stay self-contained and never link out to `workshop/`.
+   repos stay self-contained and must not use local relative links or lesson
+   dependencies pointing into `workshop/`. Exception: a release README may
+   include one public HTTPS link to the workshop for AI/learning disclosure.
 2. **Local relative paths only.** GitHub cross-repo rendering need not work.
 3. **Project lesson `topics:` are plain snake_case labels, not links.**
 

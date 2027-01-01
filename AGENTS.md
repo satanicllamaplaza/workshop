@@ -22,12 +22,17 @@ Summary:
 - `cookbook/` — project ideas (`ideas/<idea_slug>.md`), status: seed/cooking/active/paused/done
 - `library/` — deep general reference notes, nested by topic
 - `laboratory/` — project repos live here, **gitignored**
-- `templates/` — LESSON_PLAN_TEMPLATE.md, CONCEPT_NOTE_TEMPLATE_FOR_THE_LIBRARY.md, PROJECT_IDEA_TEMPLATE.md
+- `templates/` — LESSON_PLAN_TEMPLATE.md, CONCEPT_NOTE_TEMPLATE_FOR_THE_LIBRARY.md, PROJECT_IDEA_TEMPLATE.md, AI_DISCLAIMER.md
 
 ## Linking rules (must not be violated)
 
 1. Workshop links to laboratory, never the reverse. Project repos stay
-   self-contained and must never link out to `workshop/`.
+   self-contained and must not use local relative links or lesson dependencies
+   pointing into `workshop/`.
+   - **Public release exception:** a project README may include one public
+     HTTPS link to the workshop repo for AI/learning disclosure (for example
+     via `AI_DISCLAIMER.md`). It is informational only; the project must not
+     depend on workshop content.
 2. Use local relative paths only — GitHub cross-repo rendering need not work.
 3. Project lesson frontmatter `topics:` are plain snake_case labels, not links.
 
@@ -72,5 +77,8 @@ Idea:    `title, status, created, parts[], library[], project`
 - Do not create `laboratory/<category path>/<Project>/` repos unless asked; they are separate
   git repos and gitignored here.
 - Do not run `git push`, `git commit --amend`, or rewrite history without asking.
+- `AI_DISCLAIMER.md` is owner-maintained and **not editable by agents**. This
+  applies to `templates/AI_DISCLAIMER.md` and copies inside project repos. Agents
+  may read it and link to it, but must never edit or rewrite it.
 - Do not add generated index files; library notes are linked manually for now.
 - Prefer creating the skeleton first, then content — ask before seeding content.

@@ -132,11 +132,29 @@ Notes with `sources: []` are still waiting for external references and remain
 
 - [ ] Put the project repo under `laboratory/<category path>/<Project>/` (it is
       its own git repo and gitignored here).
-- [ ] Keep the project self-contained; never link from the project back into
-      `workshop/`.
+- [ ] Keep the project self-contained; do not use local relative links or lesson
+      dependencies pointing into `workshop/`. A public HTTPS link from a release
+      README for AI/learning disclosure is the one allowed exception.
 - [ ] Update the idea status/project path.
 - [ ] Keep the project's own README/docs current.
 - [ ] Tell the assistant which topics to emphasize before asking for lessons.
+
+### When preparing a project for public release
+
+- [ ] Copy `templates/AI_DISCLAIMER.md` into the project root as
+      `AI_DISCLAIMER.md` (owner-maintained; agents may read and link to it but
+      must not edit it).
+- [ ] Add a short disclosure line at the very top of the project README linking
+      to `AI_DISCLAIMER.md`, for example:
+      `> **AI disclosure:** Built as part of my personal learning program with heavy AI assistance. [Read the full disclosure](AI_DISCLAIMER.md).`
+- [ ] Check that the AI disclosure matches the tools and level of assistance
+      actually used.
+- [ ] Confirm the workshop link is public and resolves; if the workshop is
+      private, make it public or omit the link.
+- [ ] Remove secrets, private paths, local-only references, and placeholder text.
+- [ ] Confirm the README explains what the project does, how to use it, and
+      known limitations.
+- [ ] Add a `LICENSE` file if publishing as open source.
 
 ### When you read or verify a lesson
 

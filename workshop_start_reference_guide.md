@@ -62,7 +62,8 @@ workshop/
 └── templates/
     ├── LESSON_PLAN_TEMPLATE.md
     ├── CONCEPT_NOTE_TEMPLATE_FOR_THE_LIBRARY.md
-    └── PROJECT_IDEA_TEMPLATE.md
+    ├── PROJECT_IDEA_TEMPLATE.md
+    └── AI_DISCLAIMER.md
 ```
 
 The workshop starts as its own git repository. `laboratory/` is listed in
@@ -74,8 +75,13 @@ The workshop starts as its own git repository. `laboratory/` is listed in
    - Workshop library/cookbook notes may link to project lessons under
      `laboratory/<category path>/<Project>/lessons/...`. Categories may be
      nested, for example `laboratory/coding/reaper/PaceMaker`.
-   - Project repos and project lessons must not link out to `workshop/`. They
-     stay self-contained so cloning or moving a project never breaks its links.
+   - Project repos and project lessons must not use local relative links or
+     lesson dependencies pointing into `workshop/`. They stay self-contained so
+     cloning or moving a project never breaks its links.
+   - **Exception:** a project's public release README may include one public
+     HTTPS link to the workshop repo for AI/learning disclosure (for example
+     linking to `AI_DISCLAIMER.md`). The link is informational only; the project
+     must not depend on workshop content.
 2. **Use local relative paths.**
    - This workspace is primarily for local use on the owner's machine.
    - GitHub rendering does not need working cross-repo links; when the workshop

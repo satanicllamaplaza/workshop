@@ -1,0 +1,42 @@
+# AGENTS.md — lomo_labs
+
+## Root boundary (hard rule)
+
+This repository root (`lomo_labs/`) is the entire world you may touch.
+
+- Never read, write, list, or execute anything outside `lomo_labs/`.
+- No absolute paths outside root, no `..` traversal, no `~`, no `/tmp`, no `/etc`.
+- Shell cwd is always `lomo_labs/`. Do not `cd` out of it.
+- If a task seems to need a file outside `lomo_labs/`, stop and ask the owner.
+
+## What this repo is
+
+This is an old project that i want to clean up and finish. 
+
+it meant to be a digital rendition of lomography.
+There are 2 versions of this idea i would like to make.
+
+1, a batch photo editor what has some degree of randomness to each batch.
+- there should be a cli version and potentially a web vs i could host for people to use.
+- people select a group of multiple photos and select an effect and its a applied slightly randomly across all the photos.
+
+2, a basic photo editor cli that uses kitty graphice or other teminal graphics protocols to show live update of the changes being made.
+
+## File and directory naming
+
+- Use lowercase `snake_case` (`word_word`) for all file and directory names.
+- Never use spaces in file or directory names.
+- Do not use hyphens as word separators; use `_` instead (not kebab-case).
+- Hyphens are allowed only when grammatically part of a compound term (for
+  example `octave-down`) or required by a tool/vendor identifier (part numbers,
+  tool extensions such as `.eez-project`). Never use them as generic separators.
+- Established uppercase names (`README.md`, `*_TEMPLATE.md`) follow the same
+  underscore rule.
+- This applies to all new lomo_labs files and directories
+
+## Working style
+
+- Do not run `git push`, `git commit --amend`, or rewrite history without asking.
+- `AI_DISCLAIMER.md` is owner-maintained and **not editable by agents**. Agents
+  may read it and link to it, but must never edit or rewrite it.
+- Keep the AI disclosure link at the top of `README.md` intact.
