@@ -79,6 +79,13 @@ Alternative: write overloaded functions with `std::visit(overloaded{...}, v)`.
 Keep dispatch exhaustive; if a new alternative is added, ideally the compiler
 warns/errors on unhandled branches (a final `else` masks missing cases).
 
+Alternatives can carry richer data than one scalar: a struct with a `std::string`
+and several integer fields is still a normal variant alternative. When
+alternatives have different field counts/types, expose a parameter-oriented
+metadata layer (`count`, `name`, `min/max`, text getters/setters) built on
+`std::visit` so UI, serialization, and rendering can work generically without
+knowing every alternative layout.
+
 ### Variant as metadata-driven data
 
 When variants need names, ranges, or serialization, expose metadata helper
@@ -127,5 +134,6 @@ Common failure signatures:
 ### DeadPixel
 
 - [DeadPixel 02 — Filter Stack Data Model](../../../laboratory/coding/lomo_labs/deadpixel/lessons/02_filter_stack_data_model.md)
-  — all filters stored as alternative parameter structs in one `std::variant`,
-  dispatched with `std::visit`/`if constexpr` and read through metadata helpers.
+  — single- and multi-parameter filters (including a string-bearing Text struct)
+  stored as variant alternatives, dispatched with `std::visit`/`if constexpr`,
+  and read through per-parameter metadata helpers.

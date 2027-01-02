@@ -26,9 +26,13 @@ The main challenges are not writing text; they are:
 
 - **Versioning:** old files must remain loadable or produce useful errors.
 - **Validation:** bad input must fail clearly without corrupting state.
+- **Multi-field records:** operations may need several parameters plus
+  selectors/text, not just one key/value pair.
 - **Round-tripping:** save → load should preserve meaningful data and order.
 - **Escaping/quoting:** whitespace, comments, and special characters must have
   clear rules.
+- **Migration:** older versions may have different field orders or lack new
+  fields; map them to defaults when loading.
 - **Atomicity:** a malformed file should reject as a whole, not install half.
 
 ## How it works
@@ -55,6 +59,25 @@ Key/value (INI/TOML/YAML/JSON) formats use similar versioning/validation rules,
 with their own escaping and type systems. Choose line-based formats when order
 and hand-editing matter; choose structured formats when nesting/types are
 important.
+
+### Multi-field records and quoted values
+
+A record may have a name plus several fixed-order parameters, including numeric
+selectors, user text, and color fields. Two details make this workable:
+
+- **Tokenization:** whitespace splitting is insufficient when a field can
+  contain spaces. Support double-quoted strings with backslash escapes
+  (`\"`, `\\`), reject unterminated quotes, and keep filter/record names able to
+  contain spaces (for example by trying 1–2 leading tokens as the name and the
+  remaining tokens as values).
+- **Per-record field schema:** know how many parameters each record/kind takes
+  and what each means. Validate count, selector names, text rules, and numeric
+  ranges individually; report parameter index in errors.
+
+When the format changes, bump the version header and parse older versions with
+explicit field-order mapping and defaults for newly added fields. Serialize only
+the current version. Keep UI-only state (fold/selection/preview mode) out of the
+file if it does not describe the saved result.
 
 ### Parse into a temporary object
 
@@ -95,8 +118,14 @@ typically strip comments on save. Document that behavior.
 - **Strict value parsing:** reject `12x`, empty tokens, overflow, out-of-range
   values; include expected range in the error.
 - **Significant order:** ordered recipes/presets keep order in a sequence, not a
-  set/map.
+  set/map; parameter order within records is also significant.
+- **Quoted fields:** escaping rules must round-trip exactly; reject unclosed
+  quotes and handle backslash escapes explicitly.
+- **Legacy mapping:** v1/v2 field reorders should be explicit and tested with
+  fixtures; write only the current format.
 - **No partial apply:** build into temporary state; swap only on success.
+- **UI-only state omitted:** fold flags, selection, and preview-only modes are
+  not part of saved records.
 - **Canonical writing:** always write the current version/header even if legacy
   input is accepted.
 - **Path/shell concerns:** config files are untrusted input; avoid executing
@@ -131,6 +160,6 @@ Common failure signatures:
 ### DeadPixel
 
 - [DeadPixel 06 — Recipes and Validation](../../../laboratory/coding/lomo_labs/deadpixel/lessons/06_recipes_and_validation.md)
-  — versioned header, line-based filter entries, case-insensitive names,
-  strict integers/range checks, all-or-nothing parse, and round-trip
-  serialization.
+  — v2 multi-parameter/quoted-text records, legacy header/field mapping,
+  case-insensitive names, strict integer/range checks, all-or-nothing parse, and
+  round-trip serialization with UI fold state omitted.

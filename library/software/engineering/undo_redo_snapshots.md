@@ -96,10 +96,18 @@ sized state, but not full restoration.
 - **Clear redo on new edit:** otherwise redo could branch history incorrectly.
 - **Snapshot scope:** excluding heavy pixel/audio buffers avoids memory blowup;
   re-render from the immutable source instead.
+- **UI-only fields embedded in entries:** a presentation flag stored inside a
+  snapshotted item (for example fold state) will be copied by snapshots even if
+  toggling it does not checkpoint. Accept this coupling intentionally, or keep
+  such state in a separate map keyed by item.
+- **Multi-parameter selection:** when an item has several editable fields, track
+  the selected parameter separately from the item index; parameter moves should
+  break adjustment coalescing and clamp against each item's field count.
 - **Coalescing edge cases:** leaving an adjust run active across unrelated
-  actions can merge unrelated edits; end it in every structural operation.
-- **Selection clamping:** after restore, clamp index to restored length; don't
-  assume the old index is valid.
+  actions can merge unrelated edits; end it in every structural operation and
+  on folding/selection changes.
+- **Selection clamping:** after restore, clamp item index and parameter index to
+  restored sizes; don't assume old selection/parameter indices are valid.
 
 Common failure signatures:
 
@@ -134,5 +142,6 @@ Common failure signatures:
 ### DeadPixel
 
 - [DeadPixel 05 — Editor State, Undo/Redo, and Controls](../../../laboratory/coding/lomo_labs/deadpixel/lessons/05_editor_state_undo_and_controls.md)
-  — filter-stack/transform snapshots, redo clearing, adjustment-run coalescing,
-  crop transform sessions, and transient-state exclusions.
+  — filter-stack/transform snapshots, multi-parameter selection, fold-state
+  coupling, redo clearing, adjustment-run coalescing, text-edit checkpoints, crop
+  transform sessions, and transient-state exclusions.

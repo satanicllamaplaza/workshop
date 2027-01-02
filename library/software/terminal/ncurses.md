@@ -88,6 +88,11 @@ not arbitrary external output.
   width limits or helper functions.
 - **Refresh cost:** batch drawing in a window then `wrefresh`; avoid refreshing
   after every character.
+- **UTF-8 and cell width:** byte length is not terminal column width; clip text by
+  display cells/columns and avoid splitting multibyte sequences or wide glyphs.
+- **Icon fonts:** optional Nerd Font glyphs need a patched font configured in the
+  terminal; provide plain-text/ASCII fallbacks when icons are disabled or render
+  poorly.
 - **Input decoding:** call `keypad(win, TRUE)` for arrow/function keys; handle
   `ERR`/`KEY_RESIZE`.
 - **Signal/exit safety:** handle signals/quit paths so terminal restoration runs.
@@ -121,5 +126,6 @@ Common failure signatures:
 ### DeadPixel
 
 - [DeadPixel 07 — Ncurses UI and Kitty Graphics](../../../laboratory/coding/lomo_labs/deadpixel/lessons/07_ncurses_ui_and_kitty_graphics.md)
-  — four-pane ncurses layout, windows, color pairs/themes, modal key handling,
-  resize handling, and cursor-safe interaction with Kitty output.
+  — four-pane ncurses layout, single/multi-parameter and folded rows, UTF-8
+  column clipping, optional Nerd Font icons, modal/prompt key handling, resize
+  handling, and cursor-safe interaction with Kitty output.

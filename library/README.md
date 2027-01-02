@@ -70,6 +70,8 @@ source; `verified` means the owner checked the note. See
   rotation, flips, straightening, interpolation, and normalized coordinates.
 - [Convolution, Blur, and Sharpening](imaging/convolution_and_blur.md) — kernels,
   Gaussian/box/motion blur, border modes, and unsharp masking.
+- [Text Rendering in Images and Vector Fonts](imaging/text_rendering.md) — stroke
+  fonts, OpenCV Hershey text, placement/color, escaping, and layering.
 
 ## Software
 

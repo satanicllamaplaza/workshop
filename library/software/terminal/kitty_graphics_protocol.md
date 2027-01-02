@@ -111,7 +111,8 @@ Common failure signatures:
 ### DeadPixel
 
 - [DeadPixel 07 — Ncurses UI and Kitty Graphics](../../../laboratory/coding/lomo_labs/deadpixel/lessons/07_ncurses_ui_and_kitty_graphics.md)
-  — base64 PNG transport, chunked `ESC_G` commands, deletion/placement, splash
-  logo, and cursor-safe preview rendering with ncurses.
+  — base64 PNG transport, chunked `ESC_G` commands, deletion/placement,
+  embedded logo preview in the preview pane, and cursor-safe preview rendering
+  with ncurses.
 - [DeadPixel 03 — Non-Destructive Rendering Pipeline](../../../laboratory/coding/lomo_labs/deadpixel/lessons/03_non_destructive_rendering_pipeline.md)
   — preview render encoded as PNG bytes for Kitty transport.
